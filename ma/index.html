@@ -225,6 +225,9 @@
 img.xboxy-payment-strip{display:block!important;width:264px!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:264/28!important;object-fit:contain!important;flex:none!important;margin:9px 0 5px!important;border:0!important;box-shadow:none!important;padding:0!important}.accepted-payments img.xboxy-payment-strip,.cta-panel img.xboxy-payment-strip,.italy-nav-buy img.xboxy-payment-strip,.mobile-buy img.xboxy-payment-strip{margin-inline:auto!important}.italy-nav-buy img.xboxy-payment-strip{width:210px!important}.mobile-buy img.xboxy-payment-strip{width:200px!important;margin-block:4px!important}.shipping-promise__text:has(.xboxy-payment-strip){min-width:0;max-width:100%}
 
 .xboxy-payment-box{margin:8px 0!important;box-sizing:border-box!important;overflow:visible!important}.shipping-promise__text:has(.xboxy-payment-box){display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}.accepted-payments .xboxy-payment-box,.italy-nav-buy .xboxy-payment-box,.cta-panel .xboxy-payment-box,.mobile-buy .xboxy-payment-box{margin-inline:auto!important}.italy-nav-buy .xboxy-payment-box{width:210px!important}.mobile-buy .xboxy-payment-box{width:200px!important}
+
+/* Hero GIF: enforce portrait geometry independently of global image rules */
+img.hero-gif{display:block!important;width:min(72%,275.625px)!important;height:auto!important;aspect-ratio:9/16!important;max-height:none!important;min-height:0!important;object-fit:contain!important;flex:none!important;box-sizing:border-box!important;background:transparent!important}@media(max-width:850px){img.hero-gif{width:min(70%,247.5px)!important}}@media(max-width:520px){img.hero-gif{width:min(76%,225px)!important}}
 </style>
   <link rel="icon" type="image/png" href="/favicon.png?v=20261018-2" sizes="64x64">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=20261018-2">
@@ -256,7 +259,7 @@ img.xboxy-payment-strip{display:block!important;width:264px!important;max-width:
         <div class="visual" aria-label="Video dimostrativo del Beauty Bar 24K Golden Pulse">
           <div class="blob"></div>
           <div class="sticker">GOLDEN<br>BEAUTY</div>
-          <img class="hero-video" src="https://raw.githubusercontent.com/xboxyshop/xboxy/main/Woman_demonstrating_facial_massager_224639aa.gif" alt="Dimostrazione del massaggiatore viso Beauty Bar 24K Golden Pulse" width="135" height="240" fetchpriority="high">
+          <img class="hero-video hero-gif" src="https://raw.githubusercontent.com/xboxyshop/xboxy/main/Woman_demonstrating_facial_massager_224639aa.gif" alt="Dimostrazione del massaggiatore viso Beauty Bar 24K Golden Pulse" width="135" height="240" fetchpriority="high">
           <div class="tape">IL TUO MOMENTO BEAUTY</div>
         </div>
       </section>
