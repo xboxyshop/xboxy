@@ -372,15 +372,47 @@
 <div class="mobile-buy"><div class="payment-cta"><a class="button" href="https://pay.sumup.com/b2c/QLSJ4K3L">Acquista ora · €29,99 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><img class="payment-logos-near-cta" src="https://xboxy.shop/loghi-carte-di_credito.png?v=20261022-fix1" alt="Carte e metodi di pagamento accettati" width="264" height="28" loading="eager" decoding="async"/></div></div>
 <div aria-label="Preferenze cookie" aria-live="polite" class="cookie-banner" id="xboxy-cookie-banner" role="region">
 <h2>La tua privacy, le tue scelte.</h2>
-<p>Usiamo cookie tecnici necessari al funzionamento del sito. Le categorie facoltative possono essere scelte separatamente; attualmente non sono collegati strumenti di analisi o pubblicità. Puoi accettare, rifiutare o personalizzare la scelta senza impedire la navigazione. <a href="https://xboxy.shop/privacy-policy.html">Privacy Policy</a> · <a href="https://xboxy.shop/cookie-policy.html">Cookie Policy</a></p>
+<p>Usiamo cookie tecnici necessari. Con il consenso al marketing usiamo Meta Pixel per misurare visite, clic verso il pagamento e campagne pubblicitarie. La scelta vale sul sito e sui sottodomini XBOXY. Puoi accettare, rifiutare o personalizzare la scelta senza impedire la navigazione. <a href="https://xboxy.shop/privacy-policy.html">Privacy Policy</a> · <a href="https://xboxy.shop/cookie-policy.html">Cookie Policy</a></p>
 <div class="cookie-actions"><button data-cookie-action="reject" type="button">Rifiuta facoltativi</button><button aria-controls="xboxy-cookie-settings" data-cookie-action="customize" type="button">Personalizza</button><button data-cookie-action="accept" type="button">Accetta tutti</button></div>
-<div aria-hidden="true" class="cookie-settings" id="xboxy-cookie-settings"><p>Le categorie facoltative sono disattivate finché non scegli. La scelta non attiva strumenti che non sono integrati nel sito.</p>
+<div aria-hidden="true" class="cookie-settings" id="xboxy-cookie-settings"><p>Le categorie facoltative restano disattivate fino al consenso.</p>
 <label class="cookie-choice"><input checked="" disabled="" type="checkbox"/><span><strong>Cookie tecnici necessari</strong><small>Sempre attivi per il funzionamento essenziale e la memoria delle preferenze.</small></span></label>
 <label class="cookie-choice"><input id="xboxy-cookie-statistics" type="checkbox"/><span><strong>Statistiche</strong><small>Consenti eventuali strumenti statistici solo se integrati in futuro.</small></span></label>
-<label class="cookie-choice"><input id="xboxy-cookie-marketing" type="checkbox"/><span><strong>Marketing e profilazione</strong><small>Consenti eventuali strumenti pubblicitari solo se integrati in futuro.</small></span></label>
+<label class="cookie-choice"><input id="xboxy-cookie-marketing" type="checkbox"/><span><strong>Marketing e profilazione</strong><small>Consenti Meta Pixel per misurare le campagne.</small></span></label>
 <button class="cookie-save" data-cookie-action="save" type="button">Salva le mie preferenze</button></div>
 </div>
-<script>(function(){"use strict";var N="xboxy_consent_v1",AGE=15552000,b,s,st,ma;function host(){var h=location.hostname;return h==="xboxy.shop"||h.endsWith(".xboxy.shop")}function read(){var m=document.cookie.match(new RegExp("(?:^|; )"+N+"=([^;]*)")),v=null;if(!m)return null;try{v=JSON.parse(decodeURIComponent(m[1]))}catch(e){return null}return v&&v.version===1&&typeof v.necessary==="boolean"?v:null}function store(v){v.version=1;v.updatedAt=new Date().toISOString();var c=N+"="+encodeURIComponent(JSON.stringify(v))+"; Path=/; Max-Age="+AGE+"; SameSite=Lax";if(location.protocol==="https:")c+="; Secure";if(host())c+="; Domain=.xboxy.shop";document.cookie=c}function close(){b.classList.remove("is-visible")}function show(o){b.classList.add("is-visible");if(o){s.classList.add("is-open");s.setAttribute("aria-hidden","false")}}function sync(v){st.checked=!!(v&&v.statistics);ma.checked=!!(v&&v.marketing)}function init(){b=document.getElementById("xboxy-cookie-banner");if(!b)return;s=document.getElementById("xboxy-cookie-settings");st=document.getElementById("xboxy-cookie-statistics");ma=document.getElementById("xboxy-cookie-marketing");var v=read();sync(v);if(!v)show(false);document.querySelectorAll("[data-cookie-action]").forEach(function(x){x.addEventListener("click",function(){var a=x.getAttribute("data-cookie-action");if(a==="accept"){store({necessary:true,statistics:true,marketing:true});close()}if(a==="reject"){store({necessary:true,statistics:false,marketing:false});close()}if(a==="customize"){var o=!s.classList.contains("is-open");s.classList.toggle("is-open",o);s.setAttribute("aria-hidden",o?"false":"true");if(o)sync(read())}if(a==="save"){store({necessary:true,statistics:!!st.checked,marketing:!!ma.checked});close()}})});document.querySelectorAll(".cookie-manage-link").forEach(function(x){x.addEventListener("click",function(e){e.preventDefault();sync(read());show(true)})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
+<script>(function(){"use strict";var N="xboxy_consent_v1",AGE=15552000,b,s,st,ma;function host(){var h=location.hostname;return h==="xboxy.shop"||h.endsWith(".xboxy.shop")}function read(){var m=document.cookie.match(new RegExp("(?:^|; )"+N+"=([^;]*)")),v=null;if(!m)return null;try{v=JSON.parse(decodeURIComponent(m[1]))}catch(e){return null}return v&&v.version===1&&typeof v.necessary==="boolean"?v:null}
+var pixelId="1202830042477708", product={content_name:"MeSpazzo",content_ids:["me"],content_type:"product"};
+var started=false, enabled=false;
+function refreshPixel(){
+  var saved=read();
+  var allowed=location.hostname==="xboxy.shop" && !!saved && saved.marketing===true && saved.metaNotice===2;
+  if(enabled===allowed)return;
+  enabled=allowed;
+  if(!allowed){
+    if(started)window.fbq("consent","revoke");
+    return;
+  }
+  if(started){window.fbq("consent","grant");return;}
+  started=true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  window.fbq("consent","grant");
+  window.fbq("set","autoConfig",false,pixelId);
+  window.fbq("init",pixelId);
+  if(/[?&]utm_source=xboxy_bio(&|$)/.test(location.search))product.entry_source="xboxy_bio";
+  window.fbq("trackSingle",pixelId,"PageView");
+  window.fbq("trackSingle",pixelId,"ViewContent",product);
+}
+window.addEventListener("pageshow",refreshPixel);
+document.addEventListener("visibilitychange",refreshPixel);
+document.addEventListener("click",function(e){
+  var link=e.target.closest("a[href]");
+  if(!link||e.defaultPrevented||link.protocol!=="https:")return;
+  if(!((link.hostname==="www.paypal.com" && link.pathname.startsWith("/ncp/payment/")) ||
+       (link.hostname==="pay.sumup.com" && link.pathname.startsWith("/b2c/"))))return;
+  refreshPixel();
+  if(enabled)window.fbq("trackSingle",pixelId,"InitiateCheckout",(link.classList.contains("bundle-checkout-button")||link.pathname.endsWith("/PDALGLY22JDRJ"))?{content_name:product.content_name+" bundle"}:product);
+});
+function store(v){v.metaNotice=2;v.version=1;v.updatedAt=new Date().toISOString();var c=N+"="+encodeURIComponent(JSON.stringify(v))+"; Path=/; Max-Age="+AGE+"; SameSite=Lax";if(location.protocol==="https:")c+="; Secure";if(host())c+="; Domain=.xboxy.shop";document.cookie=c;refreshPixel();}function close(){b.classList.remove("is-visible")}function show(o){b.classList.add("is-visible");if(o){s.classList.add("is-open");s.setAttribute("aria-hidden","false")}}function sync(v){st.checked=!!(v&&v.statistics);ma.checked=!!(v&&v.marketing)}function init(){b=document.getElementById("xboxy-cookie-banner");if(!b)return;s=document.getElementById("xboxy-cookie-settings");st=document.getElementById("xboxy-cookie-statistics");ma=document.getElementById("xboxy-cookie-marketing");var v=read();if(v&&v.marketing&&v.metaNotice!==2)v=null;sync(v);if(!v)show(false);else refreshPixel();document.querySelectorAll("[data-cookie-action]").forEach(function(x){x.addEventListener("click",function(){var a=x.getAttribute("data-cookie-action");if(a==="accept"){store({necessary:true,statistics:true,marketing:true});close()}if(a==="reject"){store({necessary:true,statistics:false,marketing:false});close()}if(a==="customize"){var o=!s.classList.contains("is-open");s.classList.toggle("is-open",o);s.setAttribute("aria-hidden",o?"false":"true");if(o)sync(read())}if(a==="save"){store({necessary:true,statistics:!!st.checked,marketing:!!ma.checked});close()}})});document.querySelectorAll(".cookie-manage-link").forEach(function(x){x.addEventListener("click",function(e){e.preventDefault();sync(read());show(true)})})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script>
 
 <script>
 (function(){
