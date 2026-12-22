@@ -8,6 +8,12 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(new Request(target.toString(), context.request));
   }
 
+  if (host === "vibe.xboxy.shop" && url.pathname === "/") {
+    const target = new URL("/vibewire/", url);
+    target.search = url.search;
+    return context.env.ASSETS.fetch(new Request(target.toString(), context.request));
+  }
+
   // Route each subdomain homepage to its corresponding folder.
   if (url.pathname === "/" && (host === "mi.xboxy.shop" || host === "go.xboxy.shop" || host === "me.xboxy.shop" || host === "ma.xboxy.shop" || host === "le.xboxy.shop")) {
     const folder = host === "ma.xboxy.shop" ? "ma" : host === "mi.xboxy.shop" ? "mi" : host === "me.xboxy.shop" ? "me" : host === "le.xboxy.shop" ? "le" : "go";
