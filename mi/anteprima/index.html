@@ -60,7 +60,7 @@ body,h1,h2,.cta,.offer-title{font-family:"Instrument Sans",Arial,sans-serif}h1,h
 <nav class="menu" aria-label="Navigazione principale"><a href="#prodotto">Home</a><a href="#caratteristiche">Caratteristiche</a><a href="#offerta-custodia">Omaggio</a><a href="#faq">Domande frequenti</a></nav>
 
 <button class="nav-buy" id="bag" type="button" aria-label="Apri carrello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l4 13h10l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="qty">0</span></button></div></header>
-<main><section class="wrap hero" id="prodotto"><div class="gallery"><div class="stage"><video controls playsinline preload="metadata" poster="/mi/anteprima/jessica/electric-0.6.jpg" src="/mi/anteprima/jessica/electric.mp4" aria-label="Jessica presenta MiSpazzo"></video></div><div class="pair"><button data-index="0" aria-pressed="true"><img alt="" src="/mi/anteprima/jessica/electric-3.3.jpg"><span>▶ Lo spazzolino</span></button><button data-index="1" aria-pressed="false"><img alt="" src="/mi/anteprima/jessica/purse-5.7.jpg"><span>▶ La custodia</span></button></div></div><div class="product"><a class="ratingline" href="#recensioni"><span class="stars">★★★★★</span> &nbsp; 4,8 &nbsp; 1.286 recensioni · dato demo</a><h1>Spazzolino elettrico ricaricabile</h1>
+<main><section class="wrap hero" id="prodotto"><div class="gallery"><div class="stage"><video autoplay muted loop controls playsinline preload="metadata" poster="/mi/anteprima/jessica/electric-0.6.jpg" src="/mi/anteprima/jessica/electric.mp4" aria-label="Jessica presenta MiSpazzo"></video></div><div class="pair"><button data-index="0" aria-pressed="true"><img alt="" src="/mi/anteprima/jessica/electric-3.3.jpg"><span>▶ Lo spazzolino</span></button><button data-index="1" aria-pressed="false"><img alt="" src="/mi/anteprima/jessica/purse-5.7.jpg"><span>▶ La custodia</span></button></div></div><div class="product"><a class="ratingline" href="#recensioni"><span class="stars">★★★★★</span> &nbsp; 4,8 &nbsp; 1.286 recensioni · dato demo</a><h1>Spazzolino elettrico ricaricabile</h1>
 <div class="price"><strong id="amount">€29,99</strong><span id="bonus">Custodia àggràtise!</span></div><p class="lead">Scegli una delle cinque modalità di vibrazione e lascia che il timer scandisca i tuoi due minuti. Porta MiSpazzo anche in ufficio o in palestra con la custodia àggràtise!</p>
 <div class="choices"><label><input type="radio" name="kit" value="0" checked><span>Singolo · Rosa<small>1 spazzolino + 1 custodia</small></span><strong>€29,99</strong></label><label><input type="radio" name="kit" value="1"><span>Duo · Rosa e azzurro<small>2 custodie in omaggio · secondo spazzolino a €14,99</small></span><strong>€44,98</strong></label></div><button class="cta add">Aggiungi al carrello</button>
 <p class="shipping">Spedizione gratuita dal magazzino italiano</p><div class="mini-trust"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2M8 7v10M12 4v16M16 7v10M20 11v2"/></svg>5 modalità di vibrazione</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Timer 2 minuti</span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M10 9l-2 4h4l-2 3"/></svg>Ricarica USB</span></div>
@@ -77,8 +77,35 @@ body,h1,h2,.cta,.offer-title{font-family:"Instrument Sans",Arial,sans-serif}h1,h
 
 <div class="mobile-buy"><button class="cta add" id="sticky">Aggiungi · €29,99</button></div><dialog id="cart"><button id="close" aria-label="Chiudi">×</button><h2>Carrello</h2><p id="empty">Il carrello è vuoto.</p><div id="item" hidden><img src="/mi/anteprima/jessica/electric-0.6.jpg" alt="MiSpazzo rosa"><p id="summary"></p><button id="remove" style="float:none;font-size:15px;text-decoration:underline">Rimuovi</button><p>Spedizione gratuita</p><strong id="total"></strong><p><a class="cta" id="paypal-checkout">Vai al pagamento PayPal</a></p></div><button id="back" style="margin-top:16px;text-decoration:underline">Torna alle offerte</button></dialog>
 <script>
-const el=id=>document.getElementById(id),cart=el('cart'),stage=document.querySelector('.stage'),prices=['€29,99','€44,98'],videos=["<video controls playsinline preload=\"metadata\" poster=\"/mi/anteprima/jessica/electric-0.6.jpg\" src=\"/mi/anteprima/jessica/electric.mp4\" aria-label=\"Jessica presenta MiSpazzo\"></video>","<video controls playsinline preload=\"metadata\" poster=\"/mi/anteprima/jessica/purse-0.5.jpg\" src=\"/mi/anteprima/jessica/purse.mp4\" aria-label=\"Jessica presenta la custodia\"></video>"];let selected=0,shown=0;
-function showVideo(i){stage.innerHTML=videos[i];shown=i;document.querySelectorAll('.pair button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===i)))}
+const el=id=>document.getElementById(id),cart=el('cart'),stage=document.querySelector('.stage'),prices=['€29,99','€44,98'],videos=["<video autoplay muted loop controls playsinline preload=\"metadata\" poster=\"/mi/anteprima/jessica/electric-0.6.jpg\" src=\"/mi/anteprima/jessica/electric.mp4\" aria-label=\"Jessica presenta MiSpazzo\"></video>","<video autoplay muted loop controls playsinline preload=\"metadata\" poster=\"/mi/anteprima/jessica/purse-0.5.jpg\" src=\"/mi/anteprima/jessica/purse.mp4\" aria-label=\"Jessica presenta la custodia\"></video>"];let selected=0,shown=0;
+let heroVideo, heroVisible=false, resumeHero=true;
+function syncHero(){
+  if(!heroVisible || document.hidden){
+    heroVideo.pause();
+  }else if(resumeHero && heroVideo.paused){
+    heroVideo.play().catch(()=>{}); // Native controls remain available if autoplay is blocked.
+  }
+}
+function bindHero(){
+  const video=heroVideo=stage.querySelector('video');
+  video.muted=true;
+  resumeHero=true;
+  video.addEventListener('pause',()=>{
+    if(video===heroVideo && heroVisible && !document.hidden && video.paused) resumeHero=false;
+  });
+  video.addEventListener('play',()=>{
+    if(video!==heroVideo || !heroVisible || document.hidden) video.pause();
+    else resumeHero=true;
+  });
+  syncHero();
+}
+bindHero();
+new IntersectionObserver(([entry])=>{
+  heroVisible=entry.isIntersecting && entry.intersectionRatio>=0.25;
+  syncHero();
+},{threshold:[0,0.25]}).observe(stage);
+document.addEventListener('visibilitychange',syncHero);
+function showVideo(i){heroVideo.pause();stage.innerHTML=videos[i];shown=i;bindHero();document.querySelectorAll('.pair button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===i)))}
 document.querySelectorAll('.pair button').forEach(b=>b.onclick=()=>{showVideo(+b.dataset.index);stage.scrollIntoView({block:'nearest'})});
 document.querySelectorAll('[name=kit]').forEach(r=>r.onchange=()=>{selected=+r.value;el('sticky').textContent='Aggiungi · '+prices[selected];el('amount').textContent=prices[selected];el('bonus').textContent=selected?'Risparmi €15,00 · 2 custodie incluse':'Custodia àggràtise!';showVideo(0)});
 document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{el('qty').textContent=selected+1;el('empty').hidden=true;el('item').hidden=false;el('summary').textContent=selected?'Duo · Rosa e azzurro + 2 custodie':'MiSpazzo rosa + 1 custodia';el('total').textContent='Totale '+prices[selected];const pay=el('paypal-checkout');pay.href=selected?'https://www.paypal.com/ncp/payment/8S87GREZMPKKY':'https://www.paypal.com/ncp/payment/4YER7S2EV7GQL';pay.textContent='Vai a PayPal · '+prices[selected];cart.showModal()});
