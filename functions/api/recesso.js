@@ -1,5 +1,10 @@
 const brands = {maglowt:"MaGlowt",mispazzo:"MiSpazzo",mespazzo:"MeSpazzo",lumipocket:"LumiPocket"};
-const inbox = {maglowt:"maglowt@xboxy.shop"};
+const inbox = {
+  maglowt:"maglowt@xboxy.shop",
+  mispazzo:"mispazzo@xboxy.shop",
+  mespazzo:"mespazzo@xboxy.shop",
+  lumipocket:"lumipocket@xboxy.shop"
+};
 const origin = "https://xboxy.shop";
 const reply = (data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const valid = (v,max)=>typeof v==="string"&&v.trim()===v&&v.length>0&&v.length<=max&&!/[\x00-\x1f\x7f<>\u2028\u2029]/.test(v);

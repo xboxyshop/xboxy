@@ -19,14 +19,14 @@
 <p class="note">Premendo “Conferma recesso” invii la dichiarazione. Riceverai subito una ricevuta scaricabile con data, ora e numero di protocollo.</p>
 <button id="send">Conferma recesso</button><button class="secondary" id="edit">Modifica dati</button><p role="alert" id="error"></p></section>
 <section hidden id="result"><div class="step">XBOXY · Ricevuta</div><h1 tabindex="-1">Recesso ricevuto</h1><pre id="receipt"></pre><a class="download" id="download" download>Scarica di nuovo la ricevuta</a><button class="secondary" id="print">Stampa o salva in PDF</button><p id="status"></p><p>Conserva la ricevuta. La registrazione del recesso non equivale al rimborso. Ricorda di restituire i beni entro 14 giorni dalla comunicazione.</p></section>
-</article><aside><h2>Altri modi per recedere</h2><p>Puoi anche inviare una dichiarazione esplicita a QUINTA DIMENSIONE srls, Via Montello 84, 31027 Spresiano (TV), Italia. Indica il tuo nome e l’acquisto interessato. Per i termini consulta le condizioni dell’offerta.</p><p hidden id="support">Per MaGlowt puoi scrivere anche a <a href="mailto:maglowt@xboxy.shop">maglowt@xboxy.shop</a>.</p></aside></main>
+</article><aside><h2>Altri modi per recedere</h2><p>Puoi anche inviare una dichiarazione esplicita a QUINTA DIMENSIONE srls, Via Montello 84, 31027 Spresiano (TV), Italia. Indica il tuo nome e l’acquisto interessato. Per i termini consulta le condizioni dell’offerta.</p><p hidden id="support">Puoi scrivere anche a <a id="emailLink"></a>.</p></aside></main>
 <footer><a href="/privacy-policy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a><br>QUINTA DIMENSIONE srls · P. IVA 05282450260</footer>
 <script>
 const $=id=>document.getElementById(id);
 const sites={maglowt:'maglowt',mispazzo:'mi',mespazzo:'me',lumipocket:'le'};
 const initial=new URLSearchParams(location.search).get('prodotto');
 if(Object.hasOwn(sites,initial))$('brand').value=initial;
-function links(){let key=$('brand').value;$('support').hidden=key!=='maglowt';$('back').href=key?'https://'+sites[key]+'.xboxy.shop/':'https://xboxy.shop/'}
+function links(){let key=$('brand').value;$('support').hidden=!key;if(key){const address=key+'@xboxy.shop';$('emailLink').textContent=address;$('emailLink').href='mailto:'+address}$('back').href=key?'https://'+sites[key]+'.xboxy.shop/':'https://xboxy.shop/'}
 links();$('brand').onchange=links;
 function show(id){for(const k of ['entry','check','result'])$(k).hidden=k!==id;$(id).querySelector('h1').focus()}
 let payload;
