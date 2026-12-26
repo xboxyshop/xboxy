@@ -2,6 +2,11 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const host = url.hostname.toLowerCase();
 
+  if (host === "maglowt.xboxy.shop" && url.pathname === "/") {
+    url.pathname = "/maglowt/";
+    return context.env.ASSETS.fetch(new Request(url, context.request));
+  }
+
   // Serve MeSpazzo thank-you page at the clean public URL, without redirecting to /me/.
   if (host === "me.xboxy.shop" && (url.pathname === "/thank-you" || url.pathname === "/thank-you/")) {
     const target = new URL("/me/thank-you/index.html", url);
