@@ -28,6 +28,11 @@ export async function onRequest(context) {
   if (url.pathname === "/" && (host === "mi.xboxy.shop" || host === "go.xboxy.shop" || host === "me.xboxy.shop" || host === "le.xboxy.shop")) {
     const folder = host === "mi.xboxy.shop" ? "mi" : host === "me.xboxy.shop" ? "me" : host === "le.xboxy.shop" ? "le" : "go";
     const target = new URL("/" + folder + "/", url);
+    if (folder === "le") {
+      const page = await context.env.ASSETS.fetch(new Request(target.toString(), context.request));
+      if (!page.ok || !page.headers.get("content-type")?.includes("text/html")) return page;
+      return new HTMLRewriter().on("footer .lpactions", {element(el){el.append('<a href="https://xboxy.shop/recesso?prodotto=lumipocket">Recedere dal contratto qui</a>',{html:true})}}).transform(page);
+    }
     return context.env.ASSETS.fetch(new Request(target.toString(), context.request));
   }
   if (host === "le.xboxy.shop" && (url.pathname === "/set_pennelli-make-up.jpg" || url.pathname === "/specchietto-luce-led-03.mp4")) {

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,follow"><title>Recesso online | XBOXY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#342820;background:#f8f4ef;font:16px/1.55 system-ui,sans-serif}header,main,footer{max-width:680px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between}a{color:inherit;text-underline-offset:4px}header strong{letter-spacing:.14em}main{padding-top:8px}article{background:white;border:1px solid #e8dfd7;border-radius:22px;padding:clamp(20px,5vw,40px)}h1{font:normal clamp(34px,6vw,48px)/1.08 Georgia;margin:12px 0 16px;letter-spacing:-.03em}h2{font-size:21px}label,dt{display:block;font-weight:650;margin-top:18px}dd{margin:2px 0;overflow-wrap:anywhere}input,select,button,.download{font:inherit;width:100%;border:1px solid #93857c;border-radius:10px;padding:12px;color:inherit;background:white;margin-top:5px}button,.download{border-radius:30px;background:#392a24;color:#fff;font-weight:650;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;display:block}button:disabled{opacity:.6}button.secondary{color:#392a24;background:white}small,footer{font-size:14px}small{display:block;color:#61534a}footer{padding-top:0}footer a{display:inline-block;margin:0 12px 8px 0}.step{color:#765038;letter-spacing:.1em;font-size:13px;font-weight:650;text-transform:uppercase}.note,pre{background:#f8f4ef;border-radius:12px;padding:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#error{color:#912e1b}[hidden]{display:none!important}:focus-visible{outline:3px solid #956849;outline-offset:3px}@media print{header,footer,button,.download,aside{display:none}article{border:0;padding:0}body{background:white}}
+</style></head><body>
+<header><strong>XBOXY</strong><a id="back" href="https://xboxy.shop/">Torna allo shop</a></header>
+<main><article>
+<section id="entry"><div class="step">01 / 02 · Dati dell’ordine</div><h1 tabindex="-1">Recesso online</h1>
+<p>Per comunicare a QUINTA DIMENSIONE srls che vuoi recedere, identifica l’acquisto e controlla i dati prima dell’invio. Non devi indicare il motivo.</p>
+<form id="request" method="post" action="/api/recesso">
+<label for="brand">Prodotto</label><select required name="brand" id="brand"><option value="">Scegli il prodotto</option><option value="maglowt">MaGlowt</option><option value="mispazzo">MiSpazzo</option><option value="mespazzo">MeSpazzo</option><option value="lumipocket">LumiPocket</option></select>
+<label for="name">Nome e cognome</label><input id="name" name="name" required autocomplete="name" maxlength="120" pattern="[^&lt;&gt;]*\S[^&lt;&gt;]*">
+<label for="order">Ordine o transazione</label><small id="hint">Indica il riferimento dell’ordine o altri dati per identificarlo, ad esempio data e importo. Non inserire dati della carta.</small><input id="order" name="order" required maxlength="160" aria-describedby="hint" pattern="[^&lt;&gt;]*\S[^&lt;&gt;]*">
+<label for="email">Email per la ricevuta</label><input type="email" name="email" id="email" required autocomplete="email" maxlength="254" pattern="[a-zA-Z0-9._+%\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,63}">
+<p><small>Usiamo questi dati per ricevere e gestire il recesso. <a href="/privacy-policy" target="_blank" rel="noopener">Informativa privacy</a></small></p>
+<button type="submit" disabled id="review">Controlla i dati</button></form>
+<noscript>Per usare il modulo attiva JavaScript, oppure invia la dichiarazione alla sede indicata sotto.</noscript></section>
+<section hidden id="check"><div class="step">02 / 02 · Verifica</div><h1 tabindex="-1">Conferma i dati</h1><p>Con la presente comunico a QUINTA DIMENSIONE srls il recesso dal contratto di acquisto indicato di seguito.</p><dl id="summary"></dl>
+<p class="note">Premendo “Conferma recesso” invii la dichiarazione. Riceverai subito una ricevuta scaricabile con data, ora e numero di protocollo.</p>
+<button id="send">Conferma recesso</button><button class="secondary" id="edit">Modifica dati</button><p role="alert" id="error"></p></section>
+<section hidden id="result"><div class="step">XBOXY · Ricevuta</div><h1 tabindex="-1">Recesso ricevuto</h1><pre id="receipt"></pre><a class="download" id="download" download>Scarica di nuovo la ricevuta</a><button class="secondary" id="print">Stampa o salva in PDF</button><p id="status"></p><p>Conserva la ricevuta. La registrazione del recesso non equivale al rimborso. Ricorda di restituire i beni entro 14 giorni dalla comunicazione.</p></section>
+</article><aside><h2>Altri modi per recedere</h2><p>Puoi anche inviare una dichiarazione esplicita a QUINTA DIMENSIONE srls, Via Montello 84, 31027 Spresiano (TV), Italia. Indica il tuo nome e l’acquisto interessato. Per i termini consulta le condizioni dell’offerta.</p><p hidden id="support">Per MaGlowt puoi scrivere anche a <a href="mailto:maglowt@xboxy.shop">maglowt@xboxy.shop</a>.</p></aside></main>
+<footer><a href="/privacy-policy">Privacy Policy</a><a href="/cookie-policy">Cookie Policy</a><br>QUINTA DIMENSIONE srls · P. IVA 05282450260</footer>
+<script>
+const $=id=>document.getElementById(id);
+const sites={maglowt:'maglowt',mispazzo:'mi',mespazzo:'me',lumipocket:'le'};
+const initial=new URLSearchParams(location.search).get('prodotto');
+if(Object.hasOwn(sites,initial))$('brand').value=initial;
+function links(){let key=$('brand').value;$('support').hidden=key!=='maglowt';$('back').href=key?'https://'+sites[key]+'.xboxy.shop/':'https://xboxy.shop/'}
+links();$('brand').onchange=links;
+function show(id){for(const k of ['entry','check','result'])$(k).hidden=k!==id;$(id).querySelector('h1').focus()}
+let payload;
+$('request').onsubmit=e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.target));for(const key in data)data[key]=data[key].trim();
+ if(!payload||Object.keys(data).some(k=>payload[k]!==data[k]))payload={...data,id:crypto.randomUUID()};
+ $('summary').replaceChildren();
+ for(const [label,value] of [['Prodotto',$('brand').selectedOptions[0].text],['Nome e cognome',data.name],['Ordine o transazione',data.order],['Email',data.email]]){
+ let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;$('summary').append(dt,dd)}
+ $('error').textContent='';show('check')
+};
+$('review').disabled=false;$('edit').onclick=()=>show('entry');$('print').onclick=()=>window.print();
+$('send').onclick=async()=>{
+ $('send').disabled=$('edit').disabled=true;$('send').textContent='Invio in corso…';$('error').textContent='';
+ try{const response=await fetch('/api/recesso',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
+ const result=await response.json();if(!response.ok||!result.receipt)throw Error(result.error||'');
+ $('receipt').textContent=result.receipt;$('status').textContent=result.sent?'La ricevuta è stata affidata al servizio email.':'La ricevuta è disponibile qui. L’invio email non è confermato. Scarica o stampa la copia prima di chiudere.';
+ show('result');$('request').reset();$('download').href=URL.createObjectURL(new Blob([result.receipt],{type:'text/plain;charset=utf-8'}));$('download').download=result.number+'.txt';$('download').click();
+ }catch(e){$('error').textContent='Invio non confermato. Riprova senza cambiare i dati o usa un altro recapito indicato qui sotto.'}
+ finally{$('send').disabled=$('edit').disabled=false;$('send').textContent='Conferma recesso'}
+};
+</script></body></html>
