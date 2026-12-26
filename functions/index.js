@@ -2,6 +2,11 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const host = url.hostname.toLowerCase();
 
+  if (host === "ma.xboxy.shop" && url.pathname === "/") {
+    url.hostname = "maglowt.xboxy.shop";
+    url.protocol = "https:";
+    return Response.redirect(url.toString(), 301);
+  }
   if (host === "maglowt.xboxy.shop" && url.pathname === "/") {
     url.pathname = "/maglowt/";
     return context.env.ASSETS.fetch(new Request(url, context.request));
@@ -20,8 +25,8 @@ export async function onRequest(context) {
   }
 
   // Route each subdomain homepage to its corresponding folder.
-  if (url.pathname === "/" && (host === "mi.xboxy.shop" || host === "go.xboxy.shop" || host === "me.xboxy.shop" || host === "ma.xboxy.shop" || host === "le.xboxy.shop")) {
-    const folder = host === "ma.xboxy.shop" ? "ma" : host === "mi.xboxy.shop" ? "mi" : host === "me.xboxy.shop" ? "me" : host === "le.xboxy.shop" ? "le" : "go";
+  if (url.pathname === "/" && (host === "mi.xboxy.shop" || host === "go.xboxy.shop" || host === "me.xboxy.shop" || host === "le.xboxy.shop")) {
+    const folder = host === "mi.xboxy.shop" ? "mi" : host === "me.xboxy.shop" ? "me" : host === "le.xboxy.shop" ? "le" : "go";
     const target = new URL("/" + folder + "/", url);
     return context.env.ASSETS.fetch(new Request(target.toString(), context.request));
   }
